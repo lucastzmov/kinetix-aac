@@ -126,5 +126,5 @@ Regra de ouro: **página não define cor nem desenho de controle**; só layout (
 | ✅ Feito | Controllers importados com `use`, todas as 117 rotas com nome, views só com `route()` | — |
 | ✅ Feito | CI no GitHub Actions: Pint + build + testes + `composer audit` | — |
 | ✅ Feito | Mensagens de validação em português (`lang/pt_BR`) | — |
-| 🟡 Depois | Hex restantes em classes de página do `app.css` (cores decorativas únicas) e no `rubinot.css` portado | médio |
+| 🟡 Depois | Hex restantes em classes de página do `app.css` (cores decorativas únicas) e no `layout.css` portado | médio |
 | 🟡 Depois | Classes `\App\Support\...` chamadas direto nas views (ex.: `Shop::money`) → helpers/dados prontos do controller | pequeno |

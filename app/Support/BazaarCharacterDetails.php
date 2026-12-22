@@ -92,7 +92,7 @@ class BazaarCharacterDetails
                 'Títulos' => count($titles),
             ],
             'skills' => self::skills($player),
-            // Três blocos como no RubinOT: progresso, charms e o restante.
+            // Três blocos: progresso, charms e o restante.
             'progress' => [
                 'Experiência' => (int) $player->experience,
                 'Ouro' => $gold,

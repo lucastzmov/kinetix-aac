@@ -105,7 +105,7 @@ app/
 resources/
   views/components/   componentes Blade reutilizáveis (x-button, x-card…)
   views/              páginas, agrupadas por área
-  css/                app.css (tokens e páginas), components.css, rubinot.css (layout)
+  css/                app.css (tokens e páginas), components.css, layout.css (layout)
   js/app.js           comportamento das páginas (sem framework)
 routes/web.php        site · routes/api.php: client do jogo
 tests/Feature/        testes de cada página e fluxo

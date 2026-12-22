@@ -6,7 +6,7 @@
 @import '@fontsource/cinzel/600.css';
 @import '@fontsource/cinzel/700.css';
 
-@import './rubinot.css';
+@import './layout.css';
 @import './components.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

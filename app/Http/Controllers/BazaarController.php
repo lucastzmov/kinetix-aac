@@ -93,7 +93,7 @@ class BazaarController extends Controller
             usort($details[$tab], fn ($x, $y) => $sortDir === 'asc' ? $x[$sort] <=> $y[$sort] : $y[$sort] <=> $x[$sort]);
         }
 
-        // Conquistas, Bestiário e Bosstiary: busca por nome e 15 por página, como no RubinOT.
+        // Conquistas, Bestiário e Bosstiary: busca por nome e 15 por página.
         $list = null;
         if (in_array($tab, ['achievements', 'bestiary', 'bosstiary'], true)) {
             $search = trim((string) $request->query('q'));
