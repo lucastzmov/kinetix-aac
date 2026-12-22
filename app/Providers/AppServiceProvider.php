@@ -28,9 +28,24 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
+    /**
+     * @return array{boostname: string, image: string|null}|null
+     */
     private function boosted(?object $row): ?array
     {
-        return $row ? ['boostname' => $row->boostname] : null;
+        return $row ? ['boostname' => $row->boostname, 'image' => $this->creatureImage($row)] : null;
+    }
+
+    /**
+     * Imagem da criatura em public/images/creatures: "ex-<item>.png" para looktypeEx, senão "<looktype>.png".
+     */
+    private function creatureImage(object $row): ?string
+    {
+        $file = ((int) ($row->looktypeEx ?? 0)) > 0
+            ? 'ex-'.(int) $row->looktypeEx.'.png'
+            : (int) ($row->looktype ?? 0).'.png';
+
+        return is_file(public_path('images/creatures/'.$file)) ? '/images/creatures/'.$file : null;
     }
 
     public function boot(): void

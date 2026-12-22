@@ -66,6 +66,7 @@
                 <div class="boost-creatureCard" title="Boosted {{ $label }}: {{ $name ?? '—' }}">
                     <div class="boost-creatureFrame boost-{{ $frame }}">
                         <div class="boost-creatureIcon boost-{{ $icoCls }}"><x-icon :name="$ico" class="w-3 h-3" /></div>
+                        <x-creature-image :src="$server[$key]['image'] ?? null" :name="$name ?? ''" />
                         @if ($name === null)<div class="boost-creatureSlot" style="border:0;width:100%;height:100%"></div>@endif
                     </div>
                     <p class="boost-creatureLabel boost-{{ $lblCls }}">{{ $label }}</p>

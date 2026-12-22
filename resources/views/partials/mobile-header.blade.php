@@ -9,6 +9,7 @@
             <div class="flex items-center gap-1">
                 @foreach ([['boss', 'Boss', 'skull'], ['creature', 'Creature', 'swords']] as [$key, $label, $ico])
                     <div class="relative w-10 h-10 rounded border-2 border-steel overflow-visible" title="Boosted {{ $label }}: {{ $server[$key]['boostname'] ?? '—' }}">
+                        <x-creature-image :src="$server[$key]['image'] ?? null" :name="$server[$key]['boostname'] ?? ''" />
                         <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-steel flex items-center justify-center z-10 text-on-dark"><x-icon :name="$ico" class="w-2.5 h-2.5" /></div>
                     </div>
                 @endforeach

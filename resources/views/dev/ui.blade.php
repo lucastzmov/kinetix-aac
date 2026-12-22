@@ -196,6 +196,9 @@
                 <x-avatar name="Kharos" size="lg" />
                 <x-avatar name="Admin" tone="gold" size="lg" />
                 <x-avatar name="Logo" src="/images/brand/icon.png" size="lg" />
+                <div class="relative h-14 w-14 rounded border border-line bg-surface">
+                    <x-creature-image src="/images/brand/icon.png" name="Exemplo de criatura" />
+                </div>
             </div>
         </div>
     </x-panel>
