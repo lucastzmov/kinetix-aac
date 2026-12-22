@@ -50,7 +50,7 @@
             <div class="relative" style="z-index:1;background-image:url('/images/ui/premium-box/content.png');background-size:100% 100%;background-repeat:no-repeat">
                 <div class="relative p-4 pt-12 pb-4 text-center" style="z-index:2">
                     <p class="text-base mb-3 tracking-wide" style="font-family:var(--font-medieval);font-style:italic;font-weight:700;color:rgb(255,224,102);text-shadow:rgba(0,0,0,.9) 2px 2px 4px,rgba(0,0,0,.5) 0 0 10px">Conteúdo Exclusivo</p>
-                    <a href="{{ route('shop') }}" class="webshop-btn block w-full bg-gradient-to-b from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:via-amber-500 hover:to-amber-600 text-white py-2.5 text-sm font-bold uppercase tracking-wider transition-all border-2 border-amber-400/80 hover:border-amber-300 shadow-[0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_0_15px_rgba(251,191,36,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] rounded">Obter Rubini Coins</a>
+                    <a href="{{ route('shop') }}" class="webshop-btn block w-full bg-gradient-to-b from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:via-amber-500 hover:to-amber-600 text-white py-2.5 text-sm font-bold uppercase tracking-wider transition-all border-2 border-amber-400/80 hover:border-amber-300 shadow-[0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_0_15px_rgba(251,191,36,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] rounded">Obter {{ config('ot.shop.coins_name') }}</a>
                 </div>
             </div>
         </div>
