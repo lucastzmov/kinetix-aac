@@ -47,6 +47,7 @@
             <x-button variant="secondary" :href="route('dev.ui')" data-confirm="Sair desta página?" data-confirm-title="Sair sem salvar" data-confirm-button="Sair">Link com confirmação</x-button>
             <x-button variant="secondary" type="button" data-modal-open="#ui-modal-regras" icon="scroll-text">Modal com conteúdo</x-button>
             <x-button variant="secondary" type="button" data-modal-open="#ui-modal-aviso" icon="triangle-alert">Modal de aviso</x-button>
+            <x-button variant="secondary" type="button" data-modal-open="#aviso-servidor-teste" icon="flask-conical">Aviso de servidor de testes</x-button>
         </div>
 
         <x-modal id="ui-modal-regras" title="Regras do Servidor" icon="scroll-text">

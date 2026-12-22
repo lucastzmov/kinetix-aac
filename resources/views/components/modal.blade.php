@@ -7,6 +7,7 @@
     tone: info | question | success | warning | danger: ícone grande ao lado do conteúdo (modal de aviso/confirmação)
     dismissible: false = não fecha no Esc, no X nem clicando fora (só pelos botões do rodapé)
     open: já abre ao carregar a página
+    data-modal-once="chave" (atributo): abre sozinho uma vez por navegador e lembra ao fechar; mudar a chave mostra de novo
 
     Janela modal no estilo dos painéis (cabeçalho azul, corpo pergaminho). Usa <dialog> nativo:
     foco preso dentro, Esc fecha e a página atrás fica inerte. Slot opcional $footer para os botões.

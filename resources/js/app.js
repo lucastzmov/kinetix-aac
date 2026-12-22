@@ -587,6 +587,23 @@ $$('dialog.rt-modal[data-modal-static]').forEach((d) => {
     d.addEventListener('keydown', (e) => e.key === 'Escape' && e.preventDefault());
 });
 $$('dialog.rt-modal[data-modal-autoopen]').forEach((d) => d.showModal());
+// data-modal-once="chave": abre sozinho uma vez por navegador, até fechar. Mudar a chave mostra de novo a todos.
+$$('dialog.rt-modal[data-modal-once]').forEach((d) => {
+    const key = `modal-once:${d.dataset.modalOnce}`;
+    try {
+        if (localStorage.getItem(key)) return;
+    } catch (e) {
+        // sem localStorage (modo privado, bloqueado): abre mesmo assim, só não lembra
+    }
+    d.addEventListener('close', () => {
+        try {
+            localStorage.setItem(key, '1');
+        } catch (e) {
+            // ignora
+        }
+    });
+    d.showModal();
+});
 
 // Confirmação e aviso do site (<x-modal.dialogs>, já nos layouts). NUNCA use window.confirm/alert:
 // await confirmDialog({ message }) devolve true/false; await alertDialog({ message }) só avisa.
