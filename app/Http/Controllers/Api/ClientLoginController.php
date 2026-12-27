@@ -353,8 +353,11 @@ class ClientLoginController extends Controller
         $cfg = config('ot.client');
 
         $premiumUntil = 0;
-        if ($account->premdays > 0) {
-            $premiumUntil = ($account->lastday > 0 ? (int) $account->lastday : $now) + $account->premdays * 86400;
+        // `lastday` já é o fim do período; `premdays` sozinho só aparece em conta alterada à mão.
+        if ($account->lastday > $now) {
+            $premiumUntil = (int) $account->lastday;
+        } elseif ($account->premdays > 0) {
+            $premiumUntil = $now + $account->premdays * 86400;
         }
         $isPremium = $premiumUntil > $now || $cfg['free_premium'];
 

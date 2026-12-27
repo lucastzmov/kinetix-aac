@@ -21,7 +21,6 @@ class AccountServicesController extends Controller
         return view('account.subscriptions', [
             'subscription' => ShopSubscription::where('account_id', $account->id)->whereIn('status', ['active', 'past_due', 'trialing'])->latest()->first(),
             'vipEndsAt' => $endsAt,
-            'freePremium' => (bool) config('ot.client.free_premium'),
         ]);
     }
 

@@ -18,8 +18,7 @@
             <div>
                 <p class="text-sm font-semibold">Tempo restante da conta</p>
                 <p class="text-[11px] text-muted">
-                    @if ($freePremium) VIP liberado para todos no servidor
-                    @elseif ($vipEndsAt) {{ (int) ceil(now()->diffInDays($vipEndsAt)) }} dias de VIP (até {{ $fmt($vipEndsAt) }})
+                    @if ($vipEndsAt) {{ (int) ceil(now()->diffInDays($vipEndsAt)) }} dias de VIP (até {{ $fmt($vipEndsAt) }})
                     @else Sem tempo VIP ativo
                     @endif
                 </p>
