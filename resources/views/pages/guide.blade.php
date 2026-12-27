@@ -44,7 +44,7 @@
     </x-panel>
 
     <x-panel title="Passo 3: Escolher sua Vocação" icon="users">
-        <p class="mb-3 text-xs">Ao chegar ao level 8, você escolhe uma das vocações:</p>
+        <p class="mb-3 text-xs">Você escolhe a vocação ao criar o personagem, que começa no level 8, em Thais. As opções são:</p>
         <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($vocations as [$voc, $ico, $desc])
                 <x-card compact>
@@ -57,7 +57,7 @@
 
     @if (config('ot.guide.cities'))
         <x-panel title="Passo 4: Explorar o Mundo" icon="map">
-            <p class="mb-2 text-xs">Depois de escolher a vocação, conheça as principais cidades:</p>
+            <p class="mb-2 text-xs">Depois de criar o personagem, conheça as principais cidades:</p>
             <ul class="space-y-1 text-xs">
                 @foreach (config('ot.guide.cities') as [$city, $about])
                     <li class="flex gap-2"><span class="text-muted">•</span><span><strong>{{ $city }}</strong> - {{ $about }}</span></li>

@@ -31,19 +31,24 @@ class CharacterAndTicketTest extends TestCase
     public function test_create_character_validates_name_and_inserts(): void
     {
         $account = $this->account();
-        $this->actingAs($account)->get('/account/characters/create')->assertOk()->assertSee('Criar Novo Personagem')->assertSee('Jogadores Online:')->assertSee('Cancelar');
+        $this->vocationSamples($this->account('samples')->id);
+        $this->actingAs($account)->get('/account/characters/create')->assertOk()->assertSee('Escolha a vocação')->assertSee('Criar Novo Personagem')->assertSee('Jogadores Online:')->assertSee('Cancelar');
 
-        $this->post('/account/characters', ['name' => 'minusculo', 'sex' => 'male'])->assertSessionHasErrors('name');
-        $this->post('/account/characters', ['name' => 'Nome Com Quatro Palavras', 'sex' => 'male'])->assertSessionHasErrors('name');
+        $this->post('/account/characters', ['name' => 'minusculo', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors('name');
+        $this->post('/account/characters', ['name' => 'Nome Com Quatro Palavras', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors('name');
 
-        $this->post('/account/characters', ['name' => 'Lady  Valor', 'sex' => 'female'])->assertRedirect('/account');
+        $this->post('/account/characters', ['name' => 'Lady  Valor', 'sex' => 'female', 'vocation' => 'knight'])->assertRedirect('/account');
         $row = DB::connection('canary')->table('players')->where('name', 'Lady Valor')->first();
         $this->assertNotNull($row);
         $this->assertSame($account->id, (int) $row->account_id);
         $this->assertSame(0, (int) $row->sex);
+        $this->assertSame([8, 4, 8], [(int) $row->level, (int) $row->vocation, (int) $row->town_id]);
 
-        $this->post('/account/characters', ['name' => 'lady valor', 'sex' => 'male']);
-        $this->post('/account/characters', ['name' => 'Lady Valor', 'sex' => 'male'])->assertSessionHasErrors('name');
+        $this->post('/account/characters', ['name' => 'Sem Vocacao', 'sex' => 'male'])->assertSessionHasErrors(['vocation' => 'Escolha uma vocação.']);
+        $this->post('/account/characters', ['name' => 'Sem Vocacao', 'sex' => 'male', 'vocation' => 'elite knight'])->assertSessionHasErrors('vocation');
+
+        $this->post('/account/characters', ['name' => 'lady valor', 'sex' => 'male', 'vocation' => 'knight']);
+        $this->post('/account/characters', ['name' => 'Lady Valor', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors('name');
     }
 
     public function test_edit_character_saves_comment_and_flags_only_for_owner(): void

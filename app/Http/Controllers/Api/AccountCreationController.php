@@ -151,19 +151,13 @@ class AccountCreationController extends Controller
         if ($error = $this->worldError((string) $request->input('SelectedWorld', ''))) {
             return $this->failure(...$error);
         }
-        if ($error = $this->nameError($name)) {
+        if ($error = $this->nameError($name) ?? $this->vocationError($request)) {
             return $this->failure(...$error);
         }
 
         $accountId = DB::connection('canary')->transaction(function () use ($email, $password, $name, $request) {
-            $account = Account::create([
-                'name' => $this->uniqueAccountName($email),
-                'email' => $email,
-                'password' => Account::hashPassword($password),
-                'creation' => time(),
-            ]);
-            // O pedido oficial da conta nova não leva PlayTutorial; o primeiro personagem joga o tutorial.
-            $this->insertPlayer($account->id, $name, $this->isFemale($request), $request->boolean('PlayTutorial', true));
+            $account = Account::open($this->uniqueAccountName($email), $email, $password);
+            CharacterCreator::insert($account->id, $name, $this->isFemale($request), $this->vocation($request));
 
             return $account->id;
         });
@@ -184,7 +178,7 @@ class AccountCreationController extends Controller
         if ($error = $this->worldError((string) $request->input('SelectedWorld', ''))) {
             return $this->failure(...$error);
         }
-        if ($error = $this->nameError($name)) {
+        if ($error = $this->nameError($name) ?? $this->vocationError($request)) {
             return $this->failure(...$error);
         }
 
@@ -193,7 +187,7 @@ class AccountCreationController extends Controller
             return $this->failure(70, "You cannot create more than {$max} characters on this account.");
         }
 
-        $this->insertPlayer($account->id, $name, $this->isFemale($request), $request->boolean('PlayTutorial'));
+        CharacterCreator::insert($account->id, $name, $this->isFemale($request), $this->vocation($request));
         AccountEvent::record($account->id, 'character_create', "{$name} (pelo client)");
 
         return response()->json(['Success' => true]);
@@ -319,9 +313,18 @@ class AccountCreationController extends Controller
         return strtolower((string) $request->input('CharacterSex', 'male')) === 'female';
     }
 
-    private function insertPlayer(int $accountId, string $name, bool $female, bool $tutorial): void
+    /** Campo nosso (`Vocation`), que o client oficial não manda: knight, paladin, sorcerer, druid ou monk. */
+    private function vocation(Request $request): string
     {
-        CharacterCreator::insert($accountId, $name, $female, $tutorial);
+        return strtolower((string) $request->input('Vocation', ''));
+    }
+
+    /** @return array{0:int,1:string}|null */
+    private function vocationError(Request $request): ?array
+    {
+        return array_key_exists($this->vocation($request), CharacterCreator::vocations())
+            ? null
+            : [97, 'Please choose a vocation. If your client does not show this option, update it or use the website.'];
     }
 
     private function accountFromSession(string $key): ?Account

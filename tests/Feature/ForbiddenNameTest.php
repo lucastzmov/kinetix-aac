@@ -55,13 +55,14 @@ class ForbiddenNameTest extends TestCase
         ForbiddenName::create(['term' => 'admin', 'match' => 'contains']);
         ForbiddenName::create(['term' => 'rook sample', 'match' => 'exact']);
         $account = $this->account('player');
+        $this->vocationSamples($this->account('samples')->id);
         $this->actingAs($account);
 
-        $this->post('/account/characters', ['name' => 'Gm Lucas', 'sex' => 'male'])->assertSessionHasErrors(['name' => 'Este nome não é permitido. Escolha outro.']);
-        $this->post('/account/characters', ['name' => 'Superadmin', 'sex' => 'male'])->assertSessionHasErrors('name');
-        $this->post('/account/characters', ['name' => 'Rook  Sample', 'sex' => 'male'])->assertSessionHasErrors('name');
-        $this->post('/account/characters', ['name' => 'Sigma Lucas', 'sex' => 'male'])->assertSessionHasNoErrors();
-        $this->post('/account/characters', ['name' => 'Rook Sampler', 'sex' => 'male'])->assertSessionHasNoErrors();
+        $this->post('/account/characters', ['name' => 'Gm Lucas', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors(['name' => 'Este nome não é permitido. Escolha outro.']);
+        $this->post('/account/characters', ['name' => 'Superadmin', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors('name');
+        $this->post('/account/characters', ['name' => 'Rook  Sample', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasErrors('name');
+        $this->post('/account/characters', ['name' => 'Sigma Lucas', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasNoErrors();
+        $this->post('/account/characters', ['name' => 'Rook Sampler', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasNoErrors();
 
         $this->postJson('/api/accountcreation', ['Type' => 'CheckCharacterName', 'CharacterName' => 'Lucas Gm'])
             ->assertOk()->assertJsonPath('IsAvailable', false)->assertJsonPath('errorCode', 96);
@@ -98,7 +99,7 @@ class ForbiddenNameTest extends TestCase
 
         $this->delete(route('admin.names.destroy', $rule))->assertSessionHas('status');
         $this->assertSame(0, ForbiddenName::count());
-        $this->post('/account/characters', ['name' => 'Gm Lucas', 'sex' => 'male'])->assertSessionHasNoErrors();
+        $this->post('/account/characters', ['name' => 'Gm Lucas', 'sex' => 'male', 'vocation' => 'knight'])->assertSessionHasNoErrors();
     }
 
     public function test_support_without_ban_permission_cannot_manage_the_list(): void

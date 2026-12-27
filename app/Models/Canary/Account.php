@@ -28,6 +28,23 @@ class Account extends Authenticatable
 
     protected $hidden = ['password'];
 
+    /** Conta nova (site e client), já com os dias de VIP de boas-vindas (ot.account_creation.vip_days). */
+    public static function open(string $name, string $email, string $password): self
+    {
+        $days = max(0, (int) config('ot.account_creation.vip_days'));
+        $account = new self([
+            'name' => $name,
+            'email' => $email,
+            'password' => self::hashPassword($password),
+            'creation' => time(),
+        ]);
+        $account->premdays = $days;
+        $account->lastday = $days > 0 ? time() + $days * 86400 : 0;
+        $account->save();
+
+        return $account;
+    }
+
     public static function hashPassword(string $plain): string
     {
         return sha1($plain);

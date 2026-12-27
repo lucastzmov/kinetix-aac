@@ -14,6 +14,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <x-field name="name" label="Nome do Personagem" icon="user" maxlength="29" autocomplete="off" required autofocus placeholder="Ex: Knight Hero" />
                     <x-form-select name="sex" label="Sexo" icon="users" :options="['male' => 'Masculino', 'female' => 'Feminino']" selected="male" />
+                    <x-form-select name="vocation" label="Vocação" icon="swords" :options="$vocations" placeholder="Escolha a vocação" required />
                 </div>
 
                 <div>
@@ -39,7 +40,7 @@
                     </div>
                 </x-card>
 
-                <p class="text-[10px] text-muted">Nome de 2 a 29 letras, até 3 palavras, cada uma começando com maiúscula. O personagem começa sem vocação; você escolhe a vocação dentro do jogo. Personagens nesta conta: {{ $count }} / {{ $max }}.</p>
+                <p class="text-[10px] text-muted">Nome de 2 a 29 letras, até 3 palavras, cada uma começando com maiúscula. O personagem começa no level 8, em Thais, já com a vocação escolhida e os itens iniciais dela. Personagens nesta conta: {{ $count }} / {{ $max }}.</p>
 
                 <div class="grid grid-cols-2 gap-3 border-t border-line pt-3">
                     <x-button variant="secondary" size="lg" block :href="route('account')">Cancelar</x-button>

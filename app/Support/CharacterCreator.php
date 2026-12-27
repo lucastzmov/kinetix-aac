@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Canary\Player;
 use App\Models\ForbiddenName;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 /**
  * Regras de criação de personagem compartilhadas pelo client (POST /api/accountcreation) e pelo site.
@@ -81,14 +82,27 @@ class CharacterCreator
     }
 
     /**
-     * Personagem novo: copia o modelo "Rook Sample" do schema.sql do Canary (nível, vida, skills, cidade),
-     * com o outfit de cidadão do sexo escolhido. Posição 0 = templo da cidade. Com $tutorial, o client toca o
-     * tutorial antes da primeira entrada (o servidor zera `istutorial` nessa entrada).
+     * Vocações que o jogador pode escolher ao criar o personagem.
+     *
+     * @return array<string, string> [valor do formulário => nome]
      */
-    public static function insert(int $accountId, string $name, bool $female, bool $tutorial = false): int
+    public static function vocations(): array
     {
-        $sample = (array) (DB::connection('canary')->table('players')
-            ->where('name', config('ot.account_creation.sample_character'))->first() ?? []);
+        return array_map(fn (string $sample) => strstr($sample, ' ', true), config('ot.account_creation.samples'));
+    }
+
+    /**
+     * Personagem novo: copia o modelo da vocação do schema.sql do Canary ("Knight Sample": level 8, vida, skills,
+     * Thais), com o outfit de cidadão do sexo escolhido. Posição 0 = templo da cidade. Os itens iniciais são dados
+     * pelo servidor na primeira entrada (send_first_items.lua).
+     */
+    public static function insert(int $accountId, string $name, bool $female, string $vocation): int
+    {
+        $sample = (array) DB::connection('canary')->table('players')
+            ->where('name', config("ot.account_creation.samples.{$vocation}"))->first();
+        if (! $sample) {
+            throw new RuntimeException("Personagem-modelo da vocação '{$vocation}' não encontrado no banco do jogo.");
+        }
 
         $copy = ['level', 'vocation', 'health', 'healthmax', 'experience', 'lookbody', 'lookfeet', 'lookhead',
             'looklegs', 'maglevel', 'mana', 'manamax', 'manaspent', 'soul', 'town_id', 'cap', 'stamina'];
@@ -115,7 +129,7 @@ class CharacterCreator
             'posy' => 0,
             'posz' => 0,
             'conditions' => '',
-            'istutorial' => $tutorial ? 1 : 0,
+            'istutorial' => 0,
         ]);
     }
 }

@@ -54,8 +54,16 @@ return [
     // init.lua do OTClient). Janelas "Start Your Journey" e "Create a new Character".
     'account_creation' => [
         'enabled' => (bool) env('OT_ACCOUNT_CREATION', true),
-        // Personagem do schema.sql do Canary copiado como molde (nível, vida, skills, cidade).
-        'sample_character' => env('OT_SAMPLE_CHARACTER', 'Rook Sample'),
+        // Vocação escolhida na criação => personagem do schema.sql do Canary copiado como molde (level 8, vida, skills, Thais).
+        'samples' => [
+            'knight' => 'Knight Sample',
+            'paladin' => 'Paladin Sample',
+            'sorcerer' => 'Sorcerer Sample',
+            'druid' => 'Druid Sample',
+            'monk' => 'Monk Sample',
+        ],
+        // Dias de VIP que toda conta nova ganha (site e client). 0 = nenhum.
+        'vip_days' => (int) env('OT_NEW_ACCOUNT_VIP_DAYS', 3),
         'max_characters' => (int) env('OT_MAX_CHARACTERS', 20),
         // Dias de espera entre pedir a exclusão de um personagem e ele ser excluído (dá para cancelar nesse período).
         'deletion_days' => (int) env('OT_CHARACTER_DELETION_DAYS', 7),

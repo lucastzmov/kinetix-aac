@@ -33,12 +33,7 @@ class RegisterController extends Controller
             'terms.accepted' => 'Você precisa aceitar os termos.',
         ]);
 
-        $account = Account::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Account::hashPassword($data['password']),
-            'creation' => time(),
-        ]);
+        $account = Account::open($data['name'], $data['email'], $data['password']);
 
         AccountEvent::record($account->id, 'register', 'Pelo site.');
         Auth::login($account);

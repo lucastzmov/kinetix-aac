@@ -31,6 +31,7 @@ class CharacterController extends Controller
             'max' => (int) config('ot.account_creation.max_characters'),
             'count' => $account->players()->where('deletion', 0)->count(),
             'world' => WorldInfo::get(),
+            'vocations' => CharacterCreator::vocations(),
         ]);
     }
 
@@ -42,7 +43,8 @@ class CharacterController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string'],
             'sex' => ['required', 'in:male,female'],
-        ], ['name.required' => 'Digite um nome para o personagem.']);
+            'vocation' => ['required', Rule::in(array_keys(CharacterCreator::vocations()))],
+        ], ['name.required' => 'Digite um nome para o personagem.', 'vocation.*' => 'Escolha uma vocação.']);
 
         // Normaliza espaços repetidos antes de validar com as regras do client.
         $name = trim(preg_replace('/\s+/', ' ', $data['name']));
@@ -54,7 +56,7 @@ class CharacterController extends Controller
             return back()->withInput()->withErrors(['name' => 'Você atingiu o limite de personagens desta conta.']);
         }
 
-        DB::connection('canary')->transaction(fn () => CharacterCreator::insert($account->id, $name, $data['sex'] === 'female'));
+        DB::connection('canary')->transaction(fn () => CharacterCreator::insert($account->id, $name, $data['sex'] === 'female', $data['vocation']));
         AccountEvent::record($account->id, 'character_create', "{$name} (pelo site)");
 
         return redirect()->route('account')->with('status', "Personagem {$name} criado! Entre pelo client para começar a jogar.");
