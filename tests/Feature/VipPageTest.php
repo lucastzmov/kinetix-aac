@@ -15,7 +15,7 @@ class VipPageTest extends TestCase
     {
         config(['ot.client.canary_config' => null]);
         $this->get('/vip')->assertOk()
-            ->assertSee('Benefícios VIP')->assertSee('Informações de Loyalty')
+            ->assertSee('Benefícios VIP')->assertSee('10% de bônus de experiência')->assertSee('Todas as 7')->assertSee('Informações de Loyalty')
             ->assertSee('Scout of Tibia')->assertSee('Enlightened of Tibia')
             ->assertSee('Cada dia de existência da conta concede 1 ponto')
             ->assertDontSee('Seus pontos');

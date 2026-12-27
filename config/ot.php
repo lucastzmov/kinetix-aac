@@ -134,13 +134,10 @@ return [
     // Um 4º item opcional vira dica (ícone ⓘ) ao lado do benefício.
     'vip' => [
         'benefits' => [
-            ['Áreas e quests exclusivas', false, true],
-            ['Promoção de vocação', false, true, 'Feita com o NPC de promoção, dentro do jogo.'],
-            ['Montarias e outfits VIP', false, true],
-            ['Comprar casa', false, true],
-            ['EXP bônus com stamina verde (+50%)', false, true],
-            ['Regeneração de stamina em zona de proteção', false, (bool) env('OT_STAMINA_PZ_VIP', false)],
-            ['Pontos de loyalty', 'Por dia de conta', 'Por dia de conta'],
+            ['Premium: promoção, casas, áreas e quests', true, true, 'O premium é grátis para todas as contas.'],
+            ['10% de bônus de experiência por monstro derrotado', false, true],
+            ['Armas de exercício iniciam automaticamente após a anterior terminar', false, true],
+            ['Bênçãos ao comprar do NPC da Inquisição', '5 bênçãos', 'Todas as 7', 'É preciso ter terminado a The Inquisition Quest.'],
         ],
     ],
 
